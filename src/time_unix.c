@@ -52,6 +52,10 @@ extern "C"
 //   http://man7.org/linux/man-pages/man2/clock_gettime.2.html
 # if !defined(_POSIX_TIMERS) || !_POSIX_TIMERS
 #  warning no monotonic clock function available
+// The C library does not declare clock_gettime() (e.g. newlib on bare metal targets),
+// so it is expected to be provided by the platform. Declare it to avoid an implicit
+// declaration, which is an error since GCC 14.
+int clock_gettime(clockid_t clock_id, struct timespec * tp);
 # endif  // !defined(_POSIX_TIMERS) || !_POSIX_TIMERS
 #endif  // !defined(__MACH__)
 
