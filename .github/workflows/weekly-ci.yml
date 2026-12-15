@@ -21,13 +21,6 @@ jobs:
       os: ubuntu-24.04
       docker-image: ubuntu:noble
       ros-distribution: jazzy
-  kilted-ci:
-    uses: ./.github/workflows/reusable-ci.yml
-    with:
-      branch: kilted
-      os: ubuntu-24.04
-      docker-image: ubuntu:noble
-      ros-distribution: kilted
   lyrical-ci:
     uses: ./.github/workflows/reusable-ci.yml
     with:
